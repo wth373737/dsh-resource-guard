@@ -1,5 +1,9 @@
 # resource-guard
 
+> **DSH 0.4 compatibility (v0.6.2):** declares `engines.dsh: ">=0.4.0-rc.1 <0.5.0-0"`. No runtime behavior changed for this release: the existing `tools/pre-execute` / `tools/post-execute` hooks, telemetry, settings section and API were verified on DSH 0.4.0-rc.1 in an isolated sandbox with synthetic tool inputs only. The heuristic `ctx.on` / React 19 upgrade-readiness hints do not apply here (the listeners pass no legacy boolean option; settings UI rendered without console errors).
+>
+> **DSH 0.4 兼容性（v0.6.2）：** 声明 `engines.dsh: ">=0.4.0-rc.1 <0.5.0-0"`。本版**未改运行逻辑**：现有 `tools/pre-execute` / `tools/post-execute` hooks、遥测、设置页与 API 已在隔离沙盒的 DSH 0.4.0-rc.1 上用**仅合成输入**验证。静态扫描的 `ctx.on` / React 19 线索不适用（监听器未使用旧布尔第三参；设置页真实渲染无 console 错误）。
+
 [English](#english) · [中文](#中文)
 
 A resource gate for **DeepSeek Harness**: it estimates a tool call's memory and VRAM cost *before* the call runs, asks for confirmation when the call would be heavy, and feeds a live hardware budget into every session so the model plans concurrency against the real machine instead of guessing.
